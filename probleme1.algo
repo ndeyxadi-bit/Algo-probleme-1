@@ -1,0 +1,37 @@
+ALGORITHME SommeElementsDistincts
+VAR
+    E1, E2 : TABLEAU D’ENTIERS
+    i, j : ENTIER
+    somme : ENTIER
+    estCommun : BOOLEEN
+DEBUT
+    // Initialisation
+    E1 ← [3, 1, 7, 9]
+    E2 ← [2, 4, 1, 9, 3]
+    somme ← 0
+    // Parcourir le premier ensemble
+    POUR i ← 0 À longueur(E1) - 1 FAIRE
+        estCommun ← FAUX
+        POUR j ← 0 À longueur(E2) - 1 FAIRE
+            SI E1[i] = E2[j] ALORS
+                estCommun ← VRAI
+            FINSI
+        FINPOUR
+        SI estCommun = FAUX ALORS
+            somme ← somme + E1[i]
+        FINSI
+    FINPOUR
+    // Parcourir le deuxième ensemble
+    POUR i ← 0 À longueur(E2) - 1 FAIRE
+        estCommun ← FAUX
+        POUR j ← 0 À longueur(E1) - 1 FAIRE
+            SI E2[i] = E1[j] ALORS
+                estCommun ← VRAI
+            FINSI
+        FINPOUR
+        SI estCommun = FAUX ALORS
+            somme ← somme + E2[i]
+        FINSI
+    FINPOUR
+    ECRIRE "Somme des éléments distincts :", somme
+FIN
